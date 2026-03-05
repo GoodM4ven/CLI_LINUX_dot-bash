@@ -1,0 +1,16 @@
+# arabic
+alias aranum='/home/goodm4ven/Code/Scripts/CLI_LINUX_dot-bash/files/aranum.sh'
+alias arastrip='/home/goodm4ven/Code/Scripts/CLI_LINUX_dot-bash/files/arastrip.sh'
+
+# ffmpeg
+alias vid-combine='/home/goodm4ven/Code/Scripts/CLI_LINUX_dot-bash/files/vid-combine.sh'
+alias vid-compress='/home/goodm4ven/Code/Scripts/CLI_LINUX_dot-bash/files/vid-compress.sh'
+alias vid-eq-audio='/home/goodm4ven/Code/Scripts/CLI_LINUX_dot-bash/files/vid-eq-audio.sh'
+alias vid-extract-audio='/home/goodm4ven/Code/Scripts/CLI_LINUX_dot-bash/files/vid-extract-audio.sh'
+alias vid-extract-video='/home/goodm4ven/Code/Scripts/CLI_LINUX_dot-bash/files/vid-extract-video.sh'
+alias vid-pic='/home/goodm4ven/Code/Scripts/CLI_LINUX_dot-bash/files/vid-pic.sh'
+alias vid-trim='/home/goodm4ven/Code/Scripts/CLI_LINUX_dot-bash/files/vid-trim.sh'
+
+# else
+alias unicode-csv='/home/goodm4ven/Code/Scripts/CLI_LINUX_dot-bash/files/csv-to-xlsx.sh'
+alias anyurl='/home/goodm4ven/Code/Scripts/CLI_LINUX_dot-bash/files/normalize-url.sh'
