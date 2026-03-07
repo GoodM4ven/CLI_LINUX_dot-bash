@@ -1,16 +1,22 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
+
+log() {
+  echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"
+}
 
 usage() {
   echo "Usage: vid-compress [-1080|-720] [-lq] <input> [output]"
   exit 1
 }
 
-scale_filter=""
-crf=28
-preset="slow"
+start_time=$(date +%s)
 
-while [[ "$1" == -* ]]; do
+scale_filter=""
+crf=23
+preset="veryfast"
+
+while [[ "${1:-}" == -* ]]; do
   case "$1" in
     -1080)
       scale_filter="scale=-2:1080"
@@ -21,7 +27,7 @@ while [[ "$1" == -* ]]; do
       shift
       ;;
     -lq)
-      crf=30   # slightly lower quality, noticeably smaller size
+      crf=25
       shift
       ;;
     *)
@@ -30,17 +36,40 @@ while [[ "$1" == -* ]]; do
   esac
 done
 
-[[ -z "$1" ]] && usage
+[[ -z "${1:-}" ]] && usage
 
 in="$1"
 out="${2:-output.mp4}"
 
+log "Starting compression"
+log "Input: $in"
+log "Output: $out"
+log "CRF: $crf"
+[[ -n "$scale_filter" ]] && log "Scaling: $scale_filter"
+
 vf_args=()
 [[ -n "$scale_filter" ]] && vf_args=(-vf "$scale_filter")
 
-ffmpeg -i "$in" \
+log "Encoding..."
+
+ffmpeg \
+  -threads 0 \
+  -hide_banner \
+  -stats \
+  -i "$in" \
   "${vf_args[@]}" \
-  -c:v libx265 -preset "$preset" -crf "$crf" \
-  -x265-params log-level=error \
-  -c:a aac -b:a 128k \
+  -map_metadata -1 \
+  -c:v libx265 \
+  -preset medium \
+  -crf "$crf" \
+  -x265-params "pools=16:frame-threads=4:wpp=1" \
+  -tag:v hvc1 \
+  -c:a aac -b:a 96k \
+  -movflags +faststart \
   "$out"
+
+end_time=$(date +%s)
+duration=$((end_time - start_time))
+
+log "Finished compression"
+log "Total time: ${duration}s"
