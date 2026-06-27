@@ -4,7 +4,7 @@
 
 # Dot-Bash (v2)
 
-An extremely opinionated set of Bash scripts, and their setup, that I rely on in [Ubuntu](https://ubuntu.com) for general computing and as well as web development...
+An extremely opinionated set of Bash scripts, and their setup, that I rely on in Linux (mainly [Ubuntu](https://ubuntu.com) and [EndeavourOS](https://endeavouros.com)) for general computing and as well as web development...
 
 The scripts are split into three layers:
 
@@ -25,6 +25,11 @@ The scripts are split into three layers:
    [ -f ~/Code/Scripts/CLI_LINUX_dot-bash/.bash_functions ] && source ~/Code/Scripts/CLI_LINUX_dot-bash/.bash_functions
    [ -f ~/Code/Scripts/CLI_LINUX_dot-bash/.bash_files ] && source ~/Code/Scripts/CLI_LINUX_dot-bash/.bash_files
    ```
+3. (Optional): Depending on your distro, feel free to include specific scripts:
+   ```bash
+   [ -f ~/Code/Scripts/CLI_LINUX_dot-bash/distros/ubuntu_aliases ] && source ~/Code/Scripts/CLI_LINUX_dot-bash/distros/ubuntu_aliases
+   ```
+   (example above is Ubuntu-only; add your own distro aliases file for EndeavourOS/Arch if needed)
 
 </div>
 
@@ -33,11 +38,11 @@ The scripts are split into three layers:
 
 <div align="left">
 
-3. Ensure script files are executable:
+4. Ensure script files are executable:
    ```bash
    chmod +x ~/Code/Scripts/CLI_LINUX_dot-bash/files/*.sh
    ```
-4. Reload shell:
+5. Reload shell:
    ```bash
    source ~/.bashrc
    ```
@@ -49,8 +54,8 @@ The scripts rely on these dependencies; so before using those, you need these in
 - Core: `bash`, `sed`, `awk`, `perl`
 - Media: `ffmpeg`, `ffprobe`
 - Downloads: `aria2c`
-- CSV/XLSX: `python3` + `openpyxl` (script can install via `apt`)
-- PHP/Laravel stack commands: `php`, `composer`, `npm`, project `vendor/bin/*`
+- CSV/XLSX: `python3` + `openpyxl` (script can auto-install via `pacman` on EndeavourOS/Arch or `apt` on Ubuntu/Debian)
+- PHP/Laravel stack commands: `php`, `composer`, `pnpm`, project `vendor/bin/*`
 
 
 ## 1) Inlined Aliases (`.bash_aliases`)
@@ -59,7 +64,7 @@ These are direct aliases with no Bash function wrapper.
 
 ### System
 
-- `update`: `apt` + `flatpak` + `snap` update pipeline.
+- `update`: Ubuntu-focused `apt` + `flatpak` + `snap` update pipeline.
 - `cleancache`: removes temp/update caches and vacuums journals to 7 days.
 - `resnet`: restarts network services and flushes DNS cache.
 
@@ -69,7 +74,7 @@ These are direct aliases with no Bash function wrapper.
 - `art`: `php artisan`
 - `mfs`: `php artisan migrate:fresh --seed`
 - `opt`: `php artisan optimize:clear`
-- `dev`: `npm run dev`
+- `dev`: `pnpm exec dev`
 - `que`: `php artisan queue:work`
 - `pest`: clears terminal then runs `./vendor/bin/pest`
 
@@ -90,7 +95,7 @@ These are direct aliases with no Bash function wrapper.
 
 ### Tooling
 
-- `vsix`: install npm deps then package extension via `vsce package`.
+- `vsix`: install pnpm deps then package extension via `vsce package`.
 - `clodex`: runs `claude` with `CLAUDE_CODE_MAX_OUTPUT_TOKENS=1000000`.
 
 ### Custom

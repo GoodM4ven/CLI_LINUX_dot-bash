@@ -12,34 +12,17 @@ start_time=$(date +%s)
 in="$1"
 out="${2:-output.mp4}"
 
-log "Starting audio normalization"
+log "Starting audio processing"
 log "Input: $in"
 log "Output: $out"
-
-log "Analyzing loudness..."
-
-analysis=$(ffmpeg -hide_banner -i "$in" \
--af loudnorm=I=-16:TP=-2:LRA=11:print_format=json \
--f null - 2>&1 | sed -n '/^{/,$p')
-
-input_i=$(echo "$analysis" | jq -r '.input_i')
-input_tp=$(echo "$analysis" | jq -r '.input_tp')
-input_lra=$(echo "$analysis" | jq -r '.input_lra')
-input_thresh=$(echo "$analysis" | jq -r '.input_thresh')
-offset=$(echo "$analysis" | jq -r '.target_offset')
-
-log "Analysis complete"
-log "Input I: $input_i, TP: $input_tp, LRA: $input_lra"
-
-log "Processing audio..."
 
 ffmpeg -hide_banner -stats -i "$in" \
 -af "aresample=48000,\
 afftdn=nf=-22,\
 highpass=f=80,\
-alimiter=limit=0.79,\
-acompressor=threshold=-24dB:ratio=2:attack=10:release=80:makeup=4,\
-loudnorm=I=-16:TP=-2:LRA=11:measured_I=$input_i:measured_TP=$input_tp:measured_LRA=$input_lra:measured_thresh=$input_thresh:offset=$offset:linear=true" \
+dynaudnorm=f=250:g=11,\
+loudnorm=I=-16:TP=-2:LRA=11" \
+-ar 48000 \
 -c:v copy \
 -c:a aac -b:a 192k \
 "$out"

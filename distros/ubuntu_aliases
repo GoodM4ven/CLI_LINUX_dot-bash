@@ -1,0 +1,3 @@
+alias update='sudo apt update && sudo apt upgrade && sudo flatpak update && sudo snap refresh'
+alias cleancache='sudo rm -rf /var/lib/snapd/cache/* && flatpak uninstall --unused && sudo rm -rf /tmp/* /var/tmp/* && sudo journalctl --vacuum-time=7d'
+alias resnet='sudo systemctl restart NetworkManager && sudo systemctl restart systemd-resolved && sudo resolvectl flush-caches'

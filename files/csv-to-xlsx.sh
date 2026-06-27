@@ -37,15 +37,29 @@ if ! command -v python3 &>/dev/null; then
   exit 1
 fi
 
+run_with_privilege() {
+  if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
+    "$@"
+  elif command -v sudo &>/dev/null; then
+    sudo "$@"
+  else
+    echo "ERROR: Need root privileges to install packages, but 'sudo' is not available." >&2
+    return 1
+  fi
+}
+
 # Install openpyxl if missing
 if ! python3 -c "import openpyxl" 2>/dev/null; then
   echo "Installing openpyxl…"
-  if command -v apt-get &>/dev/null; then
-    sudo apt-get install -y -qq python3-openpyxl
+  if command -v pacman &>/dev/null; then
+    run_with_privilege pacman -S --needed --noconfirm python-openpyxl
+  elif command -v apt-get &>/dev/null; then
+    run_with_privilege apt-get install -y -qq python3-openpyxl
   elif command -v apt &>/dev/null; then
-    sudo apt install -y -qq python3-openpyxl
+    run_with_privilege apt install -y -qq python3-openpyxl
   else
-    echo "ERROR: Cannot install openpyxl automatically. Please run:" >&2
+    echo "ERROR: Cannot install openpyxl automatically. Please run one of:" >&2
+    echo "  sudo pacman -S --needed python-openpyxl" >&2
     echo "  sudo apt install python3-openpyxl" >&2
     exit 1
   fi
